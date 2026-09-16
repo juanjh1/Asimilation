@@ -6,7 +6,7 @@ export type AllowAceptType = {
 		res: ArgumentedServerResponseInterface,
 		message: any,
 		code: number,
-	) => void;
+	) => void | Promise<void>;
 };
 
 export type ErrorResponseHandler = (
@@ -14,6 +14,6 @@ export type ErrorResponseHandler = (
 	res: ArgumentedServerResponseInterface,
 	statusCode: number,
 	message: string,
-) => void;
+) => void | Promise<void>;
 
 export type AceptedMapObject = { acceptType: string; q: number };

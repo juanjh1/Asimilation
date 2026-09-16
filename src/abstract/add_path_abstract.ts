@@ -16,6 +16,7 @@ import type {
 } from "../core/type.js";
 import { buildFunctionDescriptor } from "../helpers/function-descriptor.helper.js";
 import { setMethodsSafety } from "../helpers/set-methods.helper.js";
+import { updateRouteMap } from "../helpers/update-route-map.helper.js";
 
 export abstract class AddRoutePathAbc implements AddRoutePathInterface {
 	protected paths: ControllerRegistry;
@@ -43,10 +44,24 @@ export abstract class AddRoutePathAbc implements AddRoutePathInterface {
 		setMethodsSafety(incomngMethods, descriptor, methodsMap);
 
 		if (!isDynamic) {
+			const existing: RouteMap | undefined = this.paths.get(url);
+			if (existing) {
+				updateRouteMap(existing, methodsMap);
+				return;
+			}
 			this.paths.set(url, methodsMap);
 			return;
 		}
 
-		this.dynamicPath.set(compiledUrlPattern(url), methodsMap);
+		const pattern: RegExp = compiledUrlPattern(url);
+
+		for (const existingKey of this.dynamicPath.keys()) {
+			if (existingKey.source === pattern.source) {
+				updateRouteMap(this.dynamicPath.get(existingKey)!, methodsMap);
+				return;
+			}
+		}
+
+		this.dynamicPath.set(pattern, methodsMap);
 	}
 }

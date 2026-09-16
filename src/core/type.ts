@@ -11,12 +11,12 @@ type MiddlewareFunction = (
 	next: (error?: Error) => void,
 ) => void | Promise<void>;
 
-type BasicController = (req: IncomingMessage, res: ServerResponse) => void;
+type BasicController = (req: IncomingMessage, res: ServerResponse) => void | Promise<void>;
 
 type Controller = (
 	req: ArgumentedIncomingMessageAbc,
 	res: ArgumentedServerResponseAbc,
-) => void;
+) => void| Promise<void>;
 
 type PathKwargs = {
 	methods?: string[];

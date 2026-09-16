@@ -11,6 +11,8 @@ import type { Controller } from "./type.js";
 import type { PathKwargs } from "./type.js";
 import type { GetRouteI } from "../interfaces/router.interface.js";
 import { Router } from "../classes/route.class.js";
+import { Middleware  } from '../classes/middleware.js';
+import { GetMiddlewareI } from '../interfaces/add-middleware.interface.js';
 
 const token = Symbol("AsInitToken");
 
@@ -43,12 +45,18 @@ export default class Asimilation {
 		this.#liveServer.handlerRequest();
 	}
 
-	use(context: GetRouteI): void {
+	use(context: GetRouteI|GetMiddlewareI): void {
 		if (context instanceof Router) {
 			for (const route of context.getRoute()) {
         this.#rm.setHandler(route.url, route.callback, route.kwargs) 
 			}
 		}
+
+    if(context instanceof Middleware){
+        for(const mid of context.getMiddleware()){
+            this.#rm.setMiddlewareHandler(mid)
+        } 
+    }
 	}
 
 	setUrlPrefix(prefix: string): void {

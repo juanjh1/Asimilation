@@ -81,6 +81,9 @@ export class RouteManager extends AddRoutePathAbc implements RouteManagerI {
     console.log("pase", this.paths, this.dynamicPath )
 	}
 
+  setMiddlewareHandler(mid: MiddlewareFunction){
+      this.#middlewareManger.set(mid);
+  } 
 
 	#getHandler(
 		url: string,

@@ -17,8 +17,15 @@ route.route("/", async (req, res) => {
 
 route.route("/<int:id>/<int:ido>", (req, res) => {
 	console.log(req.params, req.params.ido)
-  res.sendJson({ "-->": "<--" }, 200);
+  res.sendJson({ "-->": "<--r" }, 200);
 }, {methods: ["GET"]}) ;
+
+
+route.route("/<int:id>/<int:ido>", (req, res) => {
+	console.log(req.params, req.params.ido)
+  res.sendJson({ "-->": "<--" }, 200);
+}, {methods: ["POST"]}) ;
+
 
 asi.use(route);
 

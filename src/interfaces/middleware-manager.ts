@@ -5,7 +5,9 @@ import type { ArgumentedIncomingMessageInterface } from "./custom-request";
 import type { HttpPair } from "../types/mensaje-exchange.type";
 
 export interface MiddlewareManagerI {
-	run(
+	
+  set(middleware: MiddlewareFunction): void;
+  run(
 		req: ArgumentedIncomingMessageInterface,
 		res: ArgumentedServerResponseInterface,
 		callbackMidd: MiddlewareFunction,
