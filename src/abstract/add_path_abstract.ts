@@ -31,7 +31,7 @@ export abstract class AddRoutePathAbc implements AddRoutePathInterface {
 		url = normalizePath(url);
 
 		const middlewares: MiddlewareFunction[] = kwargs?.handlers ?? [];
-		const incomngMethods: string[] = kwargs?.methods ?? [];
+		const incomingMethods: string[] = kwargs?.methods ?? [];
 		const methodsMap: RouteMap = new Map();
 		const isDynamic: boolean = hasTypeParams(url);
 		const params: string[] = isDynamic ? extractParamsNames(url) : [];
@@ -41,7 +41,7 @@ export abstract class AddRoutePathAbc implements AddRoutePathInterface {
 			middlewares,
 		);
 
-		setMethodsSafety(incomngMethods, descriptor, methodsMap);
+		setMethodsSafety(incomingMethods, descriptor, methodsMap);
 
 		if (!isDynamic) {
 			const existing: RouteMap | undefined = this.paths.get(url);

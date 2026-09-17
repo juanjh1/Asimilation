@@ -3,12 +3,12 @@ import { TrieNode } from "../utils/dataestructures/radexTree";
 
 class RouteNode extends TrieNode<string | RegExp> {
 	#routeMap?: RouteMap;
-	#reguexMap: Map<string, RouteNode>;
+	#regexMap: Map<string, RouteNode>;
 
 	private constructor(flag: boolean, value: string | null) {
 		super(flag, value);
 
-		this.#reguexMap = new Map();
+		this.#regexMap = new Map();
 
 		if (flag) {
 			this.#routeMap = new Map<string, FunctionDescriptor>();

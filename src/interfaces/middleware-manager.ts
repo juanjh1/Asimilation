@@ -16,7 +16,7 @@ export interface MiddlewareManagerI {
 	runRouteMiddlewares(
 		req: ArgumentedIncomingMessageInterface,
 		res: ArgumentedServerResponseInterface,
-		middelwareList: MiddlewareFunction[],
+		middlewareList: MiddlewareFunction[],
 		callbackMidd: MiddlewareFunction,
 	): Promise<HttpPair>;
 }

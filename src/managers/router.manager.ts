@@ -38,7 +38,7 @@ export class RouteManager extends AddRoutePathAbc implements RouteManagerI {
 	}
 
 	#assertHandler(path: RouteMap | undefined): RouteMap {
-		if (path === undefined) throw new Error("The path is not working properly"); // maby un 500?
+		if (path === undefined) throw new Error("The path is not working properly"); // maybe un 500?
 		return path;
 	}
 
@@ -128,7 +128,7 @@ export class RouteManager extends AddRoutePathAbc implements RouteManagerI {
 			const paramsForRequest: StringObject = this.#buildParams(url, isDynamic);
 			const callbacks: MiddlewareFunction[] = handler!.get(method!)?.middlewares ?? [];
       newRequest.params as ArgumentedIncomingMessageInterface<typeof newRequest>
-			// run espesific middelwares
+			// run specific middlewares
 			await this.#middlewareManger.runRouteMiddlewares(newRequest, newResponse, callbacks, async (_, __, nextR) => {
 				newRequest.params = paramsForRequest;
 

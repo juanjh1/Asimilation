@@ -2,7 +2,7 @@ import { RouteManager } from "../managers/router.manager.js";
 import type { RouteManagerI } from "../interfaces/route-manager.js";
 import { AsimilationConfiguration } from "./asimilation.config.js";
 import type { ConfigType } from "../types/config.type.js";
-import Middelware from "../managers/middleware.manager.js";
+import MiddlewareManager from "../managers/middleware.manager.js";
 import { InitializationError } from "../exceptions/basics/initialization.error.js";
 import type { AsimilationServerI } from "../interfaces/asimilation.server.interface.js";
 import { AsimilationServer } from "./asi.server.js";
@@ -68,7 +68,7 @@ export default class Asimilation {
 	}
 
 	static init(): Asimilation {
-		const md = new Middelware();
+		const md = new MiddlewareManager();
 		const rm = new RouteManager(md);
 		const as = new AsimilationServer(rm.controllerHandler);
 		const ac = new AsimilationConfiguration(import.meta.url);

@@ -1,14 +1,14 @@
 export class ParamType {
 	static IntType: ParamType = new ParamType("int", "\\d+");
 	static StringType: ParamType = new ParamType("string", "[a-zA-Z]+");
-	static SulgType: ParamType = new ParamType("slug", "[a-z0-9-]+");
+	static SlugType: ParamType = new ParamType("slug", "[a-z0-9-]+");
 	static BooleanType: ParamType = new ParamType("boolean", "(true|false)");
 
 	static values(): ParamType[] {
 		return [
 			ParamType.IntType,
 			ParamType.StringType,
-			ParamType.SulgType,
+			ParamType.SlugType,
 			ParamType.BooleanType,
 		];
 	}
@@ -17,7 +17,7 @@ export class ParamType {
 		const paramTypes: { [key: string]: ParamType } = {
 			[ParamType.IntType.getType()]: ParamType.IntType,
 			[ParamType.StringType.getType()]: ParamType.StringType,
-			[ParamType.SulgType.getType()]: ParamType.SulgType,
+			[ParamType.SlugType.getType()]: ParamType.SlugType,
 			[ParamType.BooleanType.getType()]: ParamType.BooleanType,
 		};
 
@@ -29,14 +29,14 @@ export class ParamType {
 	}
 
 	#type: string;
-	#piceOfRegex: string;
-	constructor(type: string, piceOfRegex: string) {
+	#pieceOfRegex: string;
+	constructor(type: string, pieceOfRegex: string) {
 		this.#type = type;
-		this.#piceOfRegex = piceOfRegex;
+		this.#pieceOfRegex = pieceOfRegex;
 	}
 
 	getRegex(name: string): string {
-		return `(?<${name}>${this.#piceOfRegex})`;
+		return `(?<${name}>${this.#pieceOfRegex})`;
 	}
 
 	getType(): string {

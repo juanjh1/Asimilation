@@ -20,7 +20,7 @@ describe("compiledUrlPattern", () => {
 		expect(regex.test("/hello/abc/def")).toBeTruthy();
 	});
 
-	it("should compile boleans", () => {
+	it("should compile booleans", () => {
 		const url = "/hello/<boolean:id>/<boolean:ido>";
 		const regex = compiledUrlPattern(url);
 		expect(regex.test("/hello/false/false")).toBeTruthy();

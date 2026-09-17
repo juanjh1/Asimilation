@@ -1,7 +1,7 @@
 import type { ArgumentedIncomingMessageAbc } from "../../abstract/abstract_req.js";
 import type { ArgumentedServerResponseAbc } from "../../abstract/abstract_res.js";
 
-export const basicTimeoutMiddelware = async (
+export const basicTimeoutMiddleware = async (
 	req: ArgumentedIncomingMessageAbc,
 	res: ArgumentedServerResponseAbc,
 	next: (error?: Error) => void,

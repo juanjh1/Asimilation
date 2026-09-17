@@ -8,10 +8,10 @@ export function hasTypeParams(url: string): boolean {
 function resolveTypeRegex(match: string, _: string): string {
 	const TYPE_LOCATION: number = 0;
 	const NAME_LOCATION: number = 1;
-	const atributes = match.replace(/[<>]/g, "").split(":");
+	const attributes = match.replace(/[<>]/g, "").split(":");
 
-	const type = atributes[TYPE_LOCATION];
-	const name = atributes[NAME_LOCATION];
+	const type = attributes[TYPE_LOCATION];
+	const name = attributes[NAME_LOCATION];
 
 	const param = ParamType.getParam(type);
 

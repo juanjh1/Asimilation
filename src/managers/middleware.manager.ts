@@ -5,35 +5,35 @@ import type { ArgumentedServerResponseInterface } from "../interfaces/custom-ser
 import type { HttpPair } from "../types/mensaje-exchange.type.js";
 
 export default class MiddlewareManager implements MiddlewareManagerI {
-	#middelwares: MiddlewareFunction[];
+	#middlewares: MiddlewareFunction[];
 
 	constructor() {
-		this.#middelwares = [];
+		this.#middlewares = [];
 	}
 
-	set(middelware: MiddlewareFunction): void {
-		this.#middelwares.push(middelware);
+	set(middleware: MiddlewareFunction): void {
+		this.#middlewares.push(middleware);
 	}
 
-	async #runer(
-		middelwareList: MiddlewareFunction[],
+	async #runner(
+		middlewareList: MiddlewareFunction[],
 		req: ArgumentedIncomingMessageInterface,
 		res: ArgumentedServerResponseInterface,
 	): Promise<void> {
-		async function dispach(index: number): Promise<void> {
-			if (middelwareList.length == 0) return Promise.resolve();
-			const current = middelwareList[index];
+		async function dispatch(index: number): Promise<void> {
+			if (middlewareList.length == 0) return Promise.resolve();
+			const current = middlewareList[index];
 			if (current) {
 				return Promise.resolve(
 					await current(req, res, async () => {
-				       await dispach(index + 1);
+				       await dispatch(index + 1);
 					}),
 				);
 			}
 			return Promise.resolve();
 		}
 
-		return dispach(0);
+		return dispatch(0);
 	}
 
 	async run(
@@ -41,8 +41,8 @@ export default class MiddlewareManager implements MiddlewareManagerI {
 		res: ArgumentedServerResponseInterface,
 		callbackMidd: MiddlewareFunction,
 	): Promise<HttpPair> {
-		const newMiddList = this.#middelwares.concat(callbackMidd);
-		await this.#runer(newMiddList, req, res);
+		const newMiddList = this.#middlewares.concat(callbackMidd);
+		await this.#runner(newMiddList, req, res);
 
 		return { req, res };
 	}
@@ -50,10 +50,10 @@ export default class MiddlewareManager implements MiddlewareManagerI {
 	async runRouteMiddlewares(
 		req: ArgumentedIncomingMessageInterface,
 		res: ArgumentedServerResponseInterface,
-		middelwareList: MiddlewareFunction[],
+		middlewareList: MiddlewareFunction[],
 		callbackMidd: MiddlewareFunction,
 	): Promise<HttpPair> {
-		await this.#runer(middelwareList.concat(callbackMidd), req, res);
+		await this.#runner(middlewareList.concat(callbackMidd), req, res);
 		return { req, res };
 	}
 }
