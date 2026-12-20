@@ -25,8 +25,11 @@ export default class MiddlewareManager implements MiddlewareManagerI {
 			const current = middlewareList[index];
 			if (current) {
 				return Promise.resolve(
-					await current(req, res, async () => {
-				       await dispatch(index + 1);
+					await current(req, res, async (error?: Error) => {
+						if (error) {
+							Promise.reject(error);
+						}
+						await dispatch(index + 1);
 					}),
 				);
 			}

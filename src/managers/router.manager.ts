@@ -78,7 +78,6 @@ export class RouteManager extends AddRoutePathAbc implements RouteManagerI {
 
 	setHandler(url: string, controller: Controller, kwargs?: PathKwargs ): void {
 		this.route(url, controller, kwargs )
-    console.log("pase", this.paths, this.dynamicPath )
 	}
 
   setMiddlewareHandler(mid: MiddlewareFunction){

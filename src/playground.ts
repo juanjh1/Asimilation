@@ -10,29 +10,35 @@ const route = new Router("hello");
 
 route.route("/", async (req, res) => {
 	//    console.log(res.sendJson)
-  console.log(req.query.hola)
-  await Promise.resolve()
+	console.log(req.query.hello);
+	await Promise.resolve();
 	res.sendJson({ "-->": "<--" }, 200);
-},);
+});
 
-route.route("/<int:id>/<int:ido>", (req, res) => {
-	console.log(req.params, req.params.ido)
-  res.sendJson({ "-->": "<--r" }, 200);
-}, {methods: ["GET"]}) ;
+route.route(
+	"/<int:id>/<int:ido>",
+	(req, res) => {
+		console.log(req.params, req.params.ido);
+		res.sendJson({ "-->": "<--r" }, 200);
+	},
+	{ methods: ["GET"] },
+);
 
-
-route.route("/<int:id>/<int:ido>", (req, res) => {
-	console.log(req.params, req.params.ido)
-  res.sendJson({ "-->": "<--" }, 200);
-}, {methods: ["POST"]}) ;
-
+route.route(
+	"/<int:id>/<int:ido>",
+	(req, res) => {
+		console.log(req.params, req.params.ido);
+		res.sendJson({ "-->": "<--" }, 200);
+	},
+	{ methods: ["POST"] },
+);
 
 asi.use(route);
 
 asi.setup({
- port:3100,
- debug: true
-})
+	port: 3100,
+	debug: true,
+});
 
 //url.route("/", (req, res) => {
 //console.log(res.sendJson)
